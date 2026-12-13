@@ -1,23 +1,14 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { ArrowRight, Heart, Ruler, Sparkles } from 'lucide-react';
+import { categories, images, products, pageMeta } from '../lib/catalog';
+import { ProductCard, ServiceStrip } from '../components/store';
+export const Route = createFileRoute('/')({head:()=>pageMeta('Lingerie, met aandacht voor jou','Ontdek de wereld van Silhouette Mol. Elegante lingerie, badmode en nachtmode met persoonlijke aandacht.',images.campaign),component:Index});
+function Index(){return <main>
+  <section className="hero"><img src={images.campaign} alt="Warme lingerie-inspiratie in champagne en kant" width={1792} height={1008} fetchPriority="high"/><div className="hero-copy"><span className="eyebrow">SILHOUETTE MOL</span><h1>Mooi op jouw<br/><em>manier.</em></h1><p>Lingerie die niet alleen mooi is,<br/>maar ook helemaal bij jou past.</p><Link className="button-primary" to="/collecties/$category" params={{category:'nieuw'}}>ONTDEK DE COLLECTIE <ArrowRight size={17}/></Link></div><span className="hero-foot">COMFORT. ELEGANTIE. ZELFVERTROUWEN.</span><span className="hero-index">01 <span>—</span> SILHOUETTE STORIES</span></section>
+  <ServiceStrip/>
+  <section className="section categories-section"><div className="section-heading"><div><span className="eyebrow">VOOR ELK MOMENT VAN JOU</span><h2>Ontdek onze wereld</h2></div><p>Van je eerste laag tot je laatste moment van de dag.<br/>Vind wat jou mooi laat voelen.</p></div><div className="category-grid">{categories.map((c,i)=><Link key={c.slug} className="category-card" to="/collecties/$category" params={{category:c.slug}}><div className="category-image"><img src={c.image} alt={c.name} width={1104} height={1472} loading="lazy"/><span className="category-number">0{i+1}</span></div><div className="category-caption"><div><h3>{c.name}</h3><p>{c.subtitle}</p></div><ArrowRight size={23} strokeWidth={1}/></div></Link>)}</div></section>
+  <section className="section new-section"><div className="section-heading"><div><span className="eyebrow">EEN FRISSE BLIK, EEN NIEUW GEVOEL</span><h2>Nieuwe favorieten</h2></div><Link className="text-link" to="/collecties/$category" params={{category:'nieuw'}}>ONTDEK ALLE INSPIRATIE <ArrowRight size={17}/></Link></div><div className="product-grid">{products.map(p=><ProductCard key={p.id} product={p}/>)}</div></section>
+  <section className="editorial"><div className="editorial-image"><img src={images.sleep} alt="Een ontspannen moment in zachte nachtmode" width={1104} height={1472} loading="lazy"/></div><div className="editorial-copy"><span className="eyebrow">MEER DAN LINGERIE</span><h2>Een goed gevoel<br/>begint bij <em>jezelf.</em></h2><p>De mooiste lingerie? Die waarin jij je goed voelt. Een fijne pasvorm, zachte materialen en dat kleine beetje extra zelfvertrouwen.</p><p>Bij Silhouette draait het om jou. Neem de tijd om te ontdekken wat bij je past — wij denken graag met je mee.</p><Link className="button-primary" to="/over-ons">ONTDEK ONS VERHAAL <ArrowRight size={17}/></Link></div></section>
+  <section className="section personal-section"><span className="eyebrow">DE AANDACHT DIE JE VERDIENT</span><h2>Jouw pasvorm. Onze passie.</h2><div className="personal-grid"><div><Heart strokeWidth={1}/><h3>Persoonlijk & dichtbij</h3><p>Een warm welkom en alle ruimte om rustig te kiezen.</p></div><div><Ruler strokeWidth={1}/><h3>Een pasvorm voor jou</h3><p>Persoonlijke begeleiding bij het vinden van jouw perfecte gevoel.</p></div><div><Sparkles strokeWidth={1}/><h3>Mooi in elk detail</h3><p>Aandacht voor comfort, kwaliteit en de kleine dingen.</p></div></div><Link className="text-link" to="/contact">WE VERWELKOMEN JE GRAAG IN MOL <ArrowRight size={16}/></Link></section>
+  <section className="inspiration"><span className="eyebrow">BLIJF GEÏNSPIREERD</span><h2>A little inspiration, <em>just for you.</em></h2><p>Nieuwe collecties, mooie verhalen en momenten voor jezelf.</p><span className="coming-soon">De nieuwsbrief volgt binnenkort.</span></section>
+</main>}

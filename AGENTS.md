@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Website architecture
+- Shared store header and footer wrap the root Outlet so all content routes share navigation.
+- Keep the demonstration catalogue and image pointers in src/lib/catalog.ts; mark examples clearly and omit unconfirmed business facts.
+- Collection filters and sorting use route search parameters so selections remain shareable.
+- Use semantic color tokens in src/styles.css and the serif/sans font tokens for the warm editorial identity.

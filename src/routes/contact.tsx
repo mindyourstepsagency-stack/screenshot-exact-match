@@ -1,0 +1,7 @@
+import {createFileRoute} from '@tanstack/react-router';
+import {z} from 'zod';
+import {MapPin,Clock,MessageCircle} from 'lucide-react';
+import {PageIntro} from '../components/store';
+import {pageMeta} from '../lib/catalog';
+export const Route=createFileRoute('/contact')({validateSearch:z.object({product:z.string().optional()}),head:()=>pageMeta('Contact & winkel','Ontdek Silhouette Mol en onze persoonlijke winkelervaring.'),component:Contact});
+function Contact(){const {product}=Route.useSearch();return <main><PageIntro label="WE VERWELKOMEN JE GRAAG" title="Tot bij Silhouette." text="Neem de tijd voor jezelf. Ontdek onze collecties en vind het gevoel dat bij jou past."/><section className="section contact-grid"><div className="contact-location"><MapPin strokeWidth={1}/><h2>Silhouette Mol</h2><p>Mol, België</p><span className="eyebrow">JOUW WINKELBEZOEK</span><p>Het exacte adres en een routebeschrijving worden toegevoegd na bevestiging door de winkel.</p></div><div><div className="contact-block"><Clock strokeWidth={1}/><h3>Openingsuren</h3><p>De actuele openingsuren volgen zodra de winkel ze heeft bevestigd.</p></div><div className="contact-block"><MessageCircle strokeWidth={1}/><h3>Een vraag voor ons?</h3>{product&&<p>Je interesse: <strong>{product}</strong></p>}<p>Telefoon, e-mailadres en het contactformulier worden toegevoegd zodra de juiste contactgegevens bekend zijn.</p><p className="catalog-note">Er worden in deze ontwerpversie nog geen berichten verzonden.</p></div></div></section></main>}

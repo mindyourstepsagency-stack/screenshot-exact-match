@@ -1,0 +1,5 @@
+import {createFileRoute,Link} from '@tanstack/react-router';
+import {PageIntro} from '../components/store';
+import {pageMeta,images} from '../lib/catalog';
+export const Route=createFileRoute('/merken')({head:()=>pageMeta('Onze merken','Een zorgvuldig samengestelde merkenwereld bij Silhouette Mol.'),component:Brands});
+function Brands(){return <main><PageIntro label="MET ZORG GESELECTEERD" title="Een wereld van mooie merken" text="Kwaliteit die je voelt. Details die je ziet. Ontdek straks de merken die bij Silhouette passen."/><section className="section split-content"><img src={images.lingerie} width={1104} height={1472} alt="Detail van ivoorkleurig kant" loading="lazy"/><div><span className="eyebrow">ONZE MERKEN</span><h2>Alleen het echte verhaal.</h2><p>Het merkenoverzicht wordt toegevoegd zodra het actuele assortiment van Silhouette Mol is bevestigd. We tonen hier bewust geen onbevestigde merknamen.</p><Link className="button-primary" to="/contact">ONTDEK DE WINKEL</Link></div></section></main>}
