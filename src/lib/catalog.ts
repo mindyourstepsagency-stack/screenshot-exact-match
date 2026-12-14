@@ -21,3 +21,4 @@ export function filterProducts(category: string, query = '', type = '', sort = '
 export function pageMeta(title: string, description: string, image?: string) {
   return { meta: [{title: `${title} | Silhouette Mol`}, {name:'description',content:description}, {property:'og:title',content:`${title} | Silhouette Mol`}, {property:'og:description',content:description}, {property:'og:type',content:'website'}, {name:'twitter:card',content:'summary_large_image'}, ...(image ? [{property:'og:image',content:image},{name:'twitter:image',content:image}] : [])] };
 }
+export const store = { address: 'Rondplein 5', city: '2400 Mol', phone: '014 31 03 92', phoneHref: 'tel:+3214310392', mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Silhouette+Rondplein+5+2400+Mol', hours: [['Maandag – zaterdag','9:30 – 18:00'],['Zondag','Gesloten']] as const };
